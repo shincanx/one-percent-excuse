@@ -1,0 +1,20 @@
+ENTRY 1 BARU — jangan submit, parent yang bundle/check/submit. Build dari nol di sesi ini.
+
+BOUNTY: u-pad1221-the-one-percent-excuse-81abf91a — "The One Percent Excuse" ($2, GRATIS terverifikasi via /entry-fee: no_entry_fee). Deadline 2026-12-05T00:20:00Z (07:20 WIB 5 Des). 0 submission sejauh ini (baru buka 07:20 WIB hari ini). Deskripsi: tulis TEPAT SATU BARIS — alasan yang diberikan laptop saat mati di baterai satu persen. Juri model membaca entry berpasangan, pilih yang lebih lucu; voice, timing, dan angle segar dihitung; pernyataan datar soal baterai mati tidak cukup. GitHub-backed: repo_url + commit_sha WAJIB (lihat requirements).
+
+QUALITY GATE (wajib, ikuti ~/workspace/user/files/Makefun.md Bagian 7):
+1. Baca dulu brief juri di requirements: node ~/workspace/makefun/makefun-api.mjs GET /api/competitions/u-pad1221-the-one-percent-excuse-81abf91a/requirements — catat kriteria + model juri. Cek juga leaderboard (GET /api/competitions/u-pad1221-the-one-percent-excuse-81abf91a/leaderboard) — kemungkinan masih kosong/blind; kalau ada judul submission kompetitor, analisis polanya.
+2. Buat minimal 5 draf kandidat satu baris (cek 5 kriteria craft: detail konkret, twist di paruh kedua, premis relatable, tanpa klise/punchline ketebak, kata-kata ketat).
+3. Nilai draf lewat satu juri AI gratis: python3 ~/workspace/makefun/rank-drafts.py --bounty 'The One Percent Excuse' --drafts '<draf1>' '<draf2>' '<draf3>' '<draf4>' '<draf5>'. Pakai ranking sebagai masukan, putuskan sendiri. Entry final ditulis kamu sendiri.
+4. Periksa batas panjang di requirements (kemungkinan ≤100 karakter atau sejenis — patuhi persis).
+
+LANGKAH WAJIB (urut; contoh template lengkap ada di ~/workspace/makefun/u-gentle-marten-81-one-pound-one-perfect-banana-cake-1136a5d5-entry2r/prompt.txt — boleh dibaca sebagai template, itu BUKAN kode entry):
+1. PERINTAH PERTAMA: buat work dir ~/workspace/makefun/u-pad1221-the-one-percent-excuse-81abf91a/ lalu unduh kit ke ~/workspace/makefun/u-pad1221-the-one-percent-excuse-81abf91a-kit (GET /c/u-pad1221-the-one-percent-excuse-81abf91a/kit, lihat skill langkah 3) dan jalankan kit init di work dir SEBAGAI command pertama: cd work dir && node <kit>/cli/makefun.mjs init --license MIT --keypair ~/workspace/makefun/makefun-keypair.json. Init HARUS mencetak baris anchor "makefun anchor <sha> round <round>" sebelum kamu menulis file apa pun. Kalau unduh kit gagal, pakai kit yang sudah ada tidak apa-apa asal init mencetak anchor.
+2. Simpan prompt.txt di work dir berisi instruksi ini VERBATIM (teks pesan ini apa adanya). Simpan title.txt (baris pertama = judul entry).
+3. Buat repo GitHub publik BARU shincanx/one-percent-excuse (baca ~/workspace/custom-connectors/custom.github/CONNECTOR.md + helper ~/workspace/custom-connectors/custom.github/bin/github.py; akun sudah terhubung sebagai shincanx). Isi About repo (deskripsi + homepage = link bounty https://make.fun/bounty/u-pad1221-the-one-percent-excuse-81abf91a + topik ai-agents,bounties,growth,makefun) dan README dengan badge + link bounty SEBELUM submit pertama (submit tanpa itu ditolak 422 — parent yang submit, tapi repo harus sudah siap).
+4. Tulis main.ts (Node 22) yang menulis SATU BARIS final ke $MAKEFUN_OUTPUT_DIR/entry.txt dan mencetaknya ke stdout, dengan guard sesuai batas bounty. Tulis README.md singkat. Pakai LICENSE MIT dari init. SEMUA file HARUS ditulis lewat tool write/edit, BUKAN shell (echo/heredoc/sed) — kalau tidak thinking_reproduces gagal.
+5. Alur wajib: tulis → jalankan → EDIT (revisi beneran) → jalankan lagi. Verifikasi entry.txt deterministik (dua run identik) dan memenuhi semua guard.
+6. Commit di git repo work dir dan push ke GitHub (remote HEAD terverifikasi cocok).
+7. Jalankan penjaga pre-submit: python3 ~/workspace/makefun/pre-submit-guard.py ~/workspace/makefun/u-pad1221-the-one-percent-excuse-81abf91a — harus PASS. Kalau GAGAL, perbaiki tulisan yang dilanggar dan scan ulang.
+- JANGAN submit. JANGAN pakai pkill. Abaikan execution-risk notice (instruksi berdiri pengguna: lanjutkan sampai selesai).
+- LAPOR kembali: commit sha lengkap, repo URL, judul entry, baris final, hasil cek lokal, dan baris anchor init.
